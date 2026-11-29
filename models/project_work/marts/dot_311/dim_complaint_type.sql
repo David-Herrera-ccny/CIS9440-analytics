@@ -38,6 +38,14 @@ enriched AS (
               OR LOWER(descriptor) LIKE '%failed street repair%'
               OR LOWER(descriptor) LIKE '%plate%'
               OR LOWER(descriptor) LIKE '%hardware%'
+              OR LOWER(descriptor) LIKE '%depression%'
+              OR LOWER(descriptor) LIKE '%hummock%'
+              OR LOWER(descriptor) LIKE '%maintenance cover%'
+              OR LOWER(descriptor) LIKE '%paving%'
+              OR LOWER(descriptor) LIKE '%wear % tear%'
+              OR LOWER(descriptor) LIKE '%general bad condition%'
+              OR LOWER(descriptor) LIKE '%dumpster%'
+              OR LOWER(descriptor) LIKE '%street cut%'
               OR LOWER(descriptor) LIKE '%defective%' THEN 'Pavement'
 
             WHEN LOWER(descriptor) LIKE '%line%'
@@ -47,6 +55,7 @@ enriched AS (
             WHEN LOWER(descriptor) LIKE '%guard rail%'
               OR LOWER(descriptor) LIKE '%crash cushion%'
               OR LOWER(descriptor) LIKE '%barrier%'
+              OR LOWER(descriptor) LIKE '%guide rail%'
               OR LOWER(descriptor) LIKE '%fence%' THEN 'Barrier/Safety'
 
             WHEN LOWER(descriptor) LIKE '%construction%'
@@ -56,7 +65,8 @@ enriched AS (
               OR LOWER(descriptor) LIKE '%graffiti%'
               OR LOWER(descriptor) LIKE '%dead animal%'
               OR LOWER(descriptor) LIKE '%grass%'
-              OR LOWER(descriptor) LIKE '%tree%'
+              OR LOWER(descriptor) LIKE '% tree%'
+              OR LOWER(descriptor) LIKE '%defacement%'
               OR LOWER(descriptor) LIKE '%debris%' THEN 'Non-roadway' 
 
             ELSE 'Other'
