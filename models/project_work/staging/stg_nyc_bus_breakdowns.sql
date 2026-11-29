@@ -17,7 +17,7 @@ cleaned AS (
         SAFE_CAST(occurred_on AS TIMESTAMP) AS occurred_on,
         SAFE_CAST(created_on AS TIMESTAMP) AS created_on,
         SAFE_CAST(informed_on AS TIMESTAMP) AS informed_on,
-        NULLIF(SAFE_CAST(last_updated_on AS TIMESTAMP), TIMESTAMP '1900-01-01 00:00:00' AS last_updated_on, -- Uses the timestamp as a placeholder for "Never Updated"; convert to NULL so it's not treated as a real date
+        NULLIF(SAFE_CAST(last_updated_on AS TIMESTAMP), TIMESTAMP '1900-01-01 00:00:00') AS last_updated_on, -- Uses the timestamp as a placeholder for "Never Updated"; convert to NULL so it's not treated as a real date
 
         -- Incident details
         UPPER(TRIM(CAST(breakdown_or_running_late AS STRING))) AS incident_type,
