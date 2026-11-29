@@ -31,9 +31,15 @@ cleaned AS (
         -- Identifiers 
         CAST(unique_key AS STRING) AS request_id, 
 
-        -- Date/Time 
+        -- Date/Time
         CAST(created_date AS TIMESTAMP) AS created_date, 
-        CAST(closed_date AS TIMESTAMP) AS closed_date,
+        -- Invalid closed dates set to NULL
+        CASE
+            WHEN CAST(closed_date AS TIMESTAMP) < CAST(created_date AS TIMESTAMP)
+            OR CAST(closed_date AS TIMESTAMP) > CURRENT_TIMESTAMP()
+            THEN NULL
+            ELSE CAST(closed_date AS TIMESTAMP)
+        END AS closed_date,
 
         -- Request details 
         CAST(agency AS STRING) AS agency, 
