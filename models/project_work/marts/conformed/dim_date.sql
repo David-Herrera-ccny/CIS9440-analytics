@@ -65,7 +65,9 @@ date_dimension AS (
         END AS school_year,
 
         -- School day: a weekday with at least one bus report
-        (EXTRACT(DAYOFWEEK FROM d.full_date) NOT IN (1, 7) AND b.bus_date IS NOT NULL) AS is_school_day
+        (EXTRACT(DAYOFWEEK FROM d.full_date) NOT IN (1, 7) AND b.bus_date IS NOT NULL) AS is_school_day,
+        -- Regular school year; Excludes summer-session days
+        EXTRACT(MONTH FROM d.full_date) NOT IN (7, 8) AS is_regular_school_year 
     FROM all_dates AS d
     LEFT JOIN bus_days AS b
         ON d.full_date = b.bus_date
@@ -92,7 +94,8 @@ SELECT
     CAST(NULL AS BOOLEAN) AS is_weekend, 
     CAST(NULL AS INT64) AS fiscal_year,
     CAST(NULL AS STRING) AS school_year,
-    CAST(NULL AS BOOLEAN) AS is_school_day
+    CAST(NULL AS BOOLEAN) AS is_school_day,
+    CAST(NULL AS BOOLEAN) AS is_regular_school_year
 )
 
 -- make sure BQ knows the col types
