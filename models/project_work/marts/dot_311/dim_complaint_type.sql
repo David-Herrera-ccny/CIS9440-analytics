@@ -41,10 +41,10 @@ enriched AS (
               OR LOWER(descriptor) LIKE '%depression%'
               OR LOWER(descriptor) LIKE '%hummock%'
               OR LOWER(descriptor) LIKE '%maintenance cover%'
-              OR LOWER(descriptor) LIKE '%paving%'
+              OR LOWER(descriptor) LIKE '%strip paving%'
               OR LOWER(descriptor) LIKE '%wear % tear%'
               OR LOWER(descriptor) LIKE '%general bad condition%'
-              OR LOWER(descriptor) LIKE '%dumpster%'
+              OR LOWER(descriptor) LIKE '%dumpster - causing damage%'
               OR LOWER(descriptor) LIKE '%street cut%'
               OR LOWER(descriptor) LIKE '%defective%' THEN 'Pavement'
 
