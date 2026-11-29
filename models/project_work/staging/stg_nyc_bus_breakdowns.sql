@@ -72,8 +72,8 @@ cleaned AS (
                               'STATEN ISLAND', 'RICHMOND COUNTY', 'ALL BOROUGHS')
         OR boro IS NULL
     )
-    -- Same 7 year interval as stg_nyc_311_dot; Excludes impossible future event dates
-    AND CAST(SAFE_CAST(occurred_on AS TIMESTAMP) AS DATE) >= DATE_SUB(CURRENT_DATE(), INTERVAL 7 YEAR)
+    -- Same 2020-01-01 start as stg_nyc_311_dot; Excludes impossible future event dates
+    AND CAST(SAFE_CAST(occurred_on AS TIMESTAMP) AS DATE) >= '2020-01-01'
     AND SAFE_CAST(occurred_on AS TIMESTAMP) <= CURRENT_TIMESTAMP()
 
     -- Deduplicate
