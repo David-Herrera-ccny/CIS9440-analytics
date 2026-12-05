@@ -16,6 +16,7 @@ cleaned AS (
             agency_name, 
             complaint_type, 
             descriptor, 
+            descriptor_2,
             status, 
             incident_zip, 
             borough, 
@@ -46,6 +47,10 @@ cleaned AS (
         CAST(agency_name AS STRING) AS agency_name, 
         CAST(complaint_type AS STRING) AS complaint_type, 
         CAST(descriptor AS STRING) AS descriptor, 
+        CASE
+            WHEN UPPER(TRIM(CAST(descriptor_2 AS STRING))) IN ('N/A', 'NA', '') THEN NULL
+            ELSE TRIM(CAST(descriptor_2 AS STRING))
+        END AS descriptor_2,
         UPPER(TRIM(CAST(status AS STRING))) AS status,
 
         -- Location - clean zip code, handling several common zip code data problems 
