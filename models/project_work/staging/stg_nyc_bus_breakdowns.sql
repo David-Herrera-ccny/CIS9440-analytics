@@ -31,6 +31,23 @@ cleaned AS (
         CAST(run_type AS STRING) AS run_type,
         CAST(school_age_or_prek AS STRING) AS school_age_or_prek,
         CAST(how_long_delayed AS STRING) AS how_long_delayed_raw, --free text; parse later if needed
+        
+        -- Delay length standardized to bands
+        CASE
+            WHEN REPLACE(UPPER(TRIM(how_long_delayed)), ' ', '') IN ('0-15MIN', 'UPTO15MIN') THEN '0-15'
+            WHEN REPLACE(UPPER(TRIM(how_long_delayed)), ' ', '') IN ('16-30MIN', '20MINS', '30MIN') THEN '16-30'
+            WHEN REPLACE(UPPER(TRIM(how_long_delayed)), ' ', '') IN ('31-45MIN', '45MIN') THEN '31-45'
+            WHEN REPLACE(UPPER(TRIM(how_long_delayed)), ' ', '') = '46-60MIN' THEN '46-60'
+            WHEN REPLACE(UPPER(TRIM(how_long_delayed)), ' ', '') = '61-90MIN' THEN '61-90'
+            WHEN REPLACE(UPPER(TRIM(how_long_delayed)), ' ', '') = 'MORETHAN90' THEN '90+'
+            ELSE NULL
+        END AS delay_band,
+
+        CASE
+            WHEN REPLACE(reason, '`',"'") = "Won't Start" THEN "Won't Start"
+            WHEN LOWER(reason) = 'late return from field trip' THEN 'Late Return from Field Trip'
+            ELSE NULLIF(TRIM(reason), '')
+        END AS reason_clean,
         SAFE_CAST(number_of_students_on_the_bus AS INT64) AS students_on_bus,
 
         -- Bus/Operator
