@@ -1,7 +1,0 @@
-SELECT 
-    unique_key, 
-    created_date, 
-    complaint_type, 
-    borough 
-FROM {{ source('raw', 'source_service_requests_dot') }} 
-LIMIT 10
