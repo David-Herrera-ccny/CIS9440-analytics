@@ -29,7 +29,10 @@ cleaned AS (
         UPPER(TRIM(CAST(breakdown_or_running_late AS STRING))) AS incident_type,
         CAST(reason AS STRING) AS reason,
         CAST(run_type AS STRING) AS run_type,
-        CAST(school_age_or_prek AS STRING) AS school_age_or_prek,
+        CASE
+            WHEN REPLACE(UPPER(TRIM(school_age_or_prek)), ' ', '-') = 'SCHOOL-AGE' THEN 'School-Age'
+            ELSE TRIM(school_age_or_prek)
+        END AS school_age_or_prek,
         CAST(how_long_delayed AS STRING) AS how_long_delayed_raw, --free text; parse later if needed
         
         -- Delay length standardized to bands
