@@ -57,6 +57,15 @@ cleaned AS (
         CAST(bus_no AS STRING) AS bus_no,
         CAST(route_number AS STRING) AS route_number,
         CAST(bus_company_name AS STRING) AS bus_company_name,
+
+        --Vendor name normalized: backticks, case, contract codes, punctuation, suffixes
+        TRIM(REGEXP_REPLACE(
+            TRIM(REGEXP_REPLACE(
+                REGEXP_REPLACE(
+                    REGEXP_REPLACE(UPPER(TRIM(REPLACE(bus_company_name, '`', "'"))), r'\s*\(.*$',''),
+                r'[.,]', ' '),
+            r'\s+', ' ')),
+        r'(\s+(INC|CORP|COR|CO|LTD|LLC|COMPANY))+$', '')) AS vendor_norm,
         CAST(schools_serviced AS STRING) AS schools_serviced,
 
         -- Notifications
@@ -103,4 +112,16 @@ cleaned AS (
                                SAFE_CAST(created_on AS TIMESTAMP) DESC) = 1
 )
 
-SELECT * FROM cleaned
+SELECT * EXCEPT (vendor_norm),
+    CASE
+        WHEN vendor_norm IN ('', 'BUS') THEN NULL
+        WHEN REGEXP_CONTAINS(vendor_norm, r'^PHILLIPS? ?BUS ?(SERVICE)?$') THEN 'PHILLIP BUS SERVICE'
+        WHEN vendor_norm = 'NYCSBUS' THEN 'NYC SCHOOL BUS UMBRELLA SERVICES'
+        WHEN vendor_norm = 'G V C' THEN 'GVC'
+        WHEN vendor_norm = 'CONSOLIDATED BUS TRANS' THEN 'CONSOLIDATED BUS TRANSIT'
+        WHEN vendor_norm = 'RELIANT TRANS' THEN 'RELIANT TRANSPORTATION'
+        WHEN vendor_norm = 'CAREFUL BUS SERVICE' THEN 'CAREFUL BUS'
+        WHEN vendor_norm = 'THOMAS BUSES' THEN 'DON THOMAS BUSES'
+        ELSE vendor_norm
+    END AS vendor_name
+FROM cleaned
