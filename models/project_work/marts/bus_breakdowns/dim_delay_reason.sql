@@ -9,7 +9,7 @@ WITH reasons AS (
 
 SELECT {{ dbt_utils.generate_surrogate_key(['reason']) }} AS delay_reason_key,
     reason,
-    reason = 'Heavy Traffic' AS is_traffic_caaused,
+    reason = 'Heavy Traffic' AS is_traffic_caused,
     CASE
         WHEN reason IN ('Mechanical Problem', "Won't Start", 'Flat Tire', 'Smoke Detected', 'Accident') THEN 'Vehicle'
         WHEN reason IN ('Heavy Traffic', 'Weather Conditions') THEN 'External'
